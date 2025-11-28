@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meninas na Tecnologia — Projeto Tech Amazon</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Meninas na Tecnologia</h1>
+      <p class="tag">Projeto <strong>Tech Amazon</strong> — Inspirando e capacitando jovens mulheres na região amazônica</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="sobre" class="card">
+      <h2>Sobre o projeto</h2>
+      <p>
+        O Projeto <strong>Tech Amazon</strong> promove a inclusão de meninas e jovens mulheres na área de tecnologia,
+        oferecendo oficinas, mentorias e oportunidades de aprendizado em programação, robótica e design.
+      </p>
+    </section>
+	
+	<section id="galeria" class="card">
+	<h2>Galeria — Alunas em Ação</h2>
+	<p>Momentos das alunas projetando e criando no Tech Amazon:</p>
+
+	<div class="carousel">
+		<div class="slides">
+		<img src="foto1.jpeg" alt="Alunas projetando em equipe">
+		<img src="foto1.jpeg" alt="Alunas programando juntas">
+		<img src="foto1.jpeg" alt="Alunas desenvolvendo protótipos">
+		</div>
+
+    <!-- Botões -->
+    <button class="prev">❮</button>
+    <button class="next">❯</button>
+	</div>
+	</section>
+
+<script>
+  const slides = document.querySelector('.slides');
+  const images = document.querySelectorAll('.slides img');
+  const prev = document.querySelector('.prev');
+  const next = document.querySelector('.next');
+
+  let index = 0;
+
+  function showSlide(i) {
+    index = (i + images.length) % images.length;
+    slides.style.transform = `translateX(-${index * 100}%)`;
+  }
+
+  prev.onclick = () => showSlide(index - 1);
+  next.onclick = () => showSlide(index + 1);
+
+  // Troca automática a cada 4 segundos
+  setInterval(() => showSlide(index + 1), 4000);
+</script>
+
+	
+
+    <section id="missao" class="card">
+      <h2>Missão</h2>
+      <p>
+        Capacitar meninas da Amazônia com habilidades técnicas e socioemocionais, fortalecendo sua autonomia
+        profissional e estimulando o interesse por carreiras em tecnologia.
+      </p>
+    </section>
+
+    <section id="programas" class="card grid">
+      <h2>Programas</h2>
+
+      <div class="program">
+        <h3>Oficinas de Programação</h3>
+        <p>Aulas práticas de lógica, desenvolvimento web e introdução a linguagens como HTML, CSS e JavaScript.</p>
+      </div>
+
+      <div class="program">
+        <h3>Robótica e IoT</h3>
+        <p>Projetos simples com eletrônica e microcontroladores para desenvolver criatividade e raciocínio lógico.</p>
+      </div>
+
+      <div class="program">
+        <h3>Mentoria e Carreiras</h3>
+        <p>Encontros com mulheres profissionais de tecnologia, orientação acadêmica e guia para o mercado de trabalho.</p>
+      </div>
+    </section>
+
+    <section id="como-participar" class="card">
+      <h2>Como participar</h2>
+      <ol>
+        <li>Preencha o formulário de inscrição.</li>
+        <li>Participe das oficinas oferecidas.</li>
+        <li>Entre para grupos de estudos e mentoria.</li>
+      </ol>
+    </section>
+
+    <section id="depoimentos" class="card">
+      <h2>Depoimentos</h2>
+      <blockquote>
+        “O projeto abriu meus olhos para um mundo de oportunidades — hoje estudo TI e quero ser desenvolvedora.” — Ana, 17 anos
+      </blockquote>
+    </section>
+
+    <section id="contato" class="card contact">
+      <h2>Contato</h2>
+      <p>Email: <a href="mailto:contato@techamazon.org">contato@techamazon.org</a></p>
+      <p>Instagram: <a href="#">@techamazon</a></p>
+      <p>WhatsApp: (xx) xxxxx-xxxx</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container small">
+      <p>© <span id="year"></span> Projeto Tech Amazon — Meninas na tecnologia</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
